@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ app: stri
   if (!policy) return {};
   return {
     title: `${policy.app} privacy policy`,
-    description: `How the ${policy.app} Android app handles your data: everything stays on your phone.`,
+    description: `How the ${policy.app} Android app handles local records, permissions and backups.`,
     alternates: { canonical: `/privacypolicy/${policy.slug}/` },
   };
 }

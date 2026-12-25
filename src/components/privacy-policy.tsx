@@ -4,15 +4,11 @@ import { POLICIES, SITE } from "@/content/site";
 
 export type Policy = (typeof POLICIES)[number];
 
-export const POLICY_UPDATED = "20 October 2026";
+export const POLICY_UPDATED = "25 December 2026";
 
-/**
- * The privacy policy for one Android app, linked from its Play Store listing. Both apps share one code base and
- * behave the same, so one text serves both. Keep it in step with the apps: everything stays on the phone, the
- * only network use is Solar Vision, and there is no account, analytics, advertising or crash reporting.
- */
 export function PrivacyPolicy({ policy }: { policy: Policy }) {
   const { app, packageId, formerly } = policy;
+  const pro = policy.slug === "ayudhaspro";
   return (
     <main className="legal">
       <p className="label"><Link href="/">Ayudhas</Link> · <Link href="/privacypolicy/">Privacy policies</Link></p>
@@ -24,10 +20,10 @@ export function PrivacyPolicy({ policy }: { policy: Policy }) {
       <section aria-labelledby="summary">
         <h2 id="summary">In short</h2>
         <ul>
-          <li>Everything you enter in {app} stays on your phone. We do not have a server that receives it.</li>
+          <li>Your records are stored on your phone. We do not receive a copy.</li>
           <li>There is no account or sign-in, no advertising, no analytics and no tracking.</li>
-          <li>{app} never asks for your location, contacts, microphone or files.</li>
-          <li>The only part that uses the internet is Solar Vision, which opens a page on ayudhas.com.</li>
+          <li>{app} never asks for your GPS location, contacts or microphone. You choose any files to import or share.</li>
+          {pro && <li>Solar Vision opens a page on ayudhas.com using your internet connection.</li>}
           <li>We do not sell or share any data, because we do not collect any.</li>
         </ul>
       </section>
@@ -59,13 +55,12 @@ export function PrivacyPolicy({ policy }: { policy: Policy }) {
           <dd>To set your alarms and reminders again after the phone restarts.</dd>
           <dt>Vibration, keep awake, full-screen alerts and foreground service</dt>
           <dd>So a ringing alarm can wake the screen, play its sound and vibrate until you stop it.</dd>
-          <dt>Internet</dt>
-          <dd>Only for Solar Vision (below).</dd>
+          {pro && <><dt>Internet</dt><dd>For Solar Vision (below).</dd></>}
         </dl>
         <p>You can turn any permission off in Android settings. The features that need it will then stop working.</p>
       </section>
 
-      <section aria-labelledby="internet">
+      {pro && <section aria-labelledby="internet">
         <h2 id="internet">Solar Vision and the internet</h2>
         <p>
           Solar Vision shows the live Sun, Moon and Earth by opening{" "}
@@ -80,16 +75,20 @@ export function PrivacyPolicy({ policy }: { policy: Policy }) {
           request details, as they would for any visitor, under their own privacy policies. We do not receive or keep
           these logs. Nothing you entered in {app} is sent.
         </p>
-      </section>
+      </section>}
 
       <section aria-labelledby="backups">
         <h2 id="backups">Backups</h2>
         <p>
-          You can export a backup file from Settings → Backup and choose where to save or share it. It is your file:
-          we never see it. If you set a password, the file is encrypted with AES-256-GCM using a key derived from
-          your password (PBKDF2-SHA256); the password is not stored anywhere, so a forgotten password cannot be
-          recovered.
+          You choose where to save or share an exported backup. We cannot recover a forgotten password.
+          A storage provider you choose may upload the file under its own policy.
         </p>
+        {!pro && <p>
+          Optional daily backups keep the five newest files on your device. For encrypted daily backups,
+          Ayudhas stores the password securely on the device. Anyone with access to an unencrypted file
+          can read it. Delete unwanted copies separately. Moving to Pro requires exporting an encrypted
+          backup and importing it in Pro. See the <a href="https://gunwatts.github.io/lifetracker-privacy/">full Ayudhas backup and privacy details</a>.
+        </p>}
         <p>
           Android&apos;s own device backup may include app data in your Google account backup if you have it turned
           on. That is handled by Google under your Google account settings, not by us.

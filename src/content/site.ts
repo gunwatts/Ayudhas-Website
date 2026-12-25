@@ -9,19 +9,19 @@ export const SITE = {
   url: "https://ayudhas.com",
   tagline: "Tools for a Life in Motion.",
   description:
-    "Ayudhas is a growing collection of useful digital tools: the Ayudhas app for tasks, time, alarms and Panchang on Google Play, and Ayudhas Finance on the web.",
+    "Compare Ayudhas and Ayudhas Pro on Google Play. Plan tasks, track time and expenses, and set alarms. Explore Panchang and use Ayudhas Finance on the web.",
   email: "gunwatts@gmail.com",
   financeUrl: "https://finance.ayudhas.com",
   playUrl: "https://play.google.com/store/apps/details?id=com.gunwatts.lifetracker",
+  proPlayUrl: "https://play.google.com/store/apps/details?id=com.gunwatts.lifetrackerpro",
   apiBaseUrl: (process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.ayudhas.com").replace(/\/$/, ""),
 };
 
-export type Status = "live-android" | "live-web" | "android-testing" | "planned";
+export type Status = "live-android" | "live-web" | "planned";
 
 export const STATUS_LABEL: Record<Status, string> = {
   "live-android": "On Google Play",
   "live-web": "Live on the web",
-  "android-testing": "Android · closed testing",
   planned: "Planned",
 };
 
@@ -82,7 +82,7 @@ export const DESTINATIONS: Destination[] = [
       "Sunrise, sunset, moonrise and moonset",
       "Moon-phase view and trends across the year",
       "Works offline, for dates within the included data",
-      "Sunrise and sunset alarms for a city you choose",
+      "Sunrise and sunset alarms in Ayudhas Pro",
     ],
     product: "Ayudhas app",
     action: { label: "See the Ayudhas app", href: "#pro" },
@@ -122,7 +122,7 @@ export const APP = {
   platform: "Android",
   status: "Available on Google Play",
   formerly: "Life Tracker",
-  promise: "Plan tasks, track your time, wake up on time and stay on course.",
+  promise: "Track spending by category, check account balances and follow loan repayments. Set water reminders and capture quick notes.",
   traits: ["Works offline", "Your data stays on your device", "Password-protected backups", "Home-screen widget"],
   tools: [
     {
@@ -151,7 +151,7 @@ export const APP = {
       lines: [
         "Alarms that ring even when the app is closed",
         "Wake-up missions: maths, typing, memory, a QR code or a photo",
-        "Sunrise and sunset alarms for a city you choose",
+        "Choose how gradually the alarm volume rises",
         "Stopwatch, timer and world clock",
       ],
     },
@@ -161,19 +161,16 @@ export const APP = {
       lines: [
         "Daily tithi and nakshatra",
         "Sunrise, sunset, moonrise and moonset",
-        "Solar Vision: the live 3D Sun, Moon and Earth",
+        "Check the phase of the Moon",
         "Offline; shown on devices set to an Indian time zone",
       ],
     },
   ],
-  /** Also in the app, without a screen of their own on the site. */
-  more: ["finance (money, accounts and loans)", "water reminders", "quick notes"],
 };
 
-/** The early-access edition, where new tools are tested before they reach the Ayudhas app. */
 export const PRO = {
   name: "Ayudhas Pro",
-  status: "Closed testing on Google Play",
+  status: "One-time purchase",
   formerly: "Life Tracker Pro",
 };
 

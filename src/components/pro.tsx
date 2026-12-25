@@ -6,9 +6,6 @@ import { APP, PRO, SITE } from "@/content/site";
 
 import { SplitHeading } from "./split-heading";
 
-export const PREFILL_EVENT = "ayudhas:prefill-contact";
-export type Prefill = { topic: "question"; message: string };
-
 function TasksScreen() {
   return (
     <div className="screen">
@@ -74,7 +71,7 @@ function ClockScreen() {
     <div className="screen">
       <div className="screen-head"><div><b>Alarms</b><small>Next alarm in 7 h 12 min</small></div></div>
       <ul className="screen-list">
-        <li style={{ ["--c" as string]: "var(--amber)" }}>5:58 AM<small>Sunrise · Hyderabad · Daily</small></li>
+        <li style={{ ["--c" as string]: "var(--amber)" }}>5:58 AM<small>Morning walk · Daily</small></li>
         <li style={{ ["--c" as string]: "var(--blue)" }}>6:30 AM<small>Weekdays · Mission: scan QR code</small></li>
         <li style={{ ["--c" as string]: "var(--violet)" }}>8:00 AM<small>Weekends · Mission: maths</small></li>
         <li className="done" style={{ ["--c" as string]: "var(--cyan)" }}>2:00 PM<small>Off · Nap</small></li>
@@ -86,10 +83,6 @@ function ClockScreen() {
 
 const SCREENS = { tasks: TasksScreen, time: TimeScreen, clock: ClockScreen, panchang: PanchangScreen } as const;
 
-/**
- * Scene 4: the Ayudhas app on Google Play (formerly Life Tracker), and Ayudhas Pro, its early-access edition in
- * closed testing. Screens are illustrations based on the app's design, with sample data.
- */
 export function Pro() {
   const [tab, setTab] = useState<keyof typeof SCREENS>("tasks");
   const [dir, setDir] = useState(1);
@@ -124,20 +117,14 @@ export function Pro() {
     return () => ro.disconnect();
   }, [tab]);
 
-  const askToJoin = () => {
-    window.dispatchEvent(new CustomEvent<Prefill>(PREFILL_EVENT, {
-      detail: { topic: "question", message: "I'd like to join the Ayudhas Pro test on Android." },
-    }));
-  };
-
   return (
     <section id="pro" className="scene pro" aria-labelledby="pro-title" data-chapter>
       <div className="wrap">
         <div className="scene-head reveal" data-depth="0.22">
-          <span className="label">Android app</span>
+          <span className="label">Android apps</span>
           <SplitHeading id="pro-title" parts={[{ text: "Ayudhas", className: "grad", after: ":" }, " tasks, time and Panchang in your pocket."]} />
           <p className="lede">
-            {APP.promise} The first app in the Ayudhas collection, formerly called {APP.formerly}. Also inside: {APP.more.join(", ")}.
+            {APP.formerly} is now Ayudhas. Update the app in place to keep your tasks and history. {APP.promise}
           </p>
           <div className="pro-badges">
             <span className="pill live-android">{APP.status}</span>
@@ -182,15 +169,17 @@ export function Pro() {
               <h3>{tool.name}</h3>
               <ul key={tab}>{tool.lines.map((l, i) => <li key={l} style={{ ["--i" as string]: i }}>{l}</li>)}</ul>
             </div>
+            <p className="caption">Free on Android. Optional daily backups keep the five most recent copies on your device.</p>
             <div className="pro-cta">
-              <a className="btn btn-primary" href={SITE.playUrl} rel="noopener">Get it on Google Play ↗</a>
+              <a className="btn btn-primary" href={SITE.playUrl} rel="noopener">Get Ayudhas on Google Play ↗</a>
             </div>
             <div className="glass pro-panel pro-edition">
               <p>
-                <b>{PRO.name}</b> <span className="pill android-testing">{PRO.status}</span>
+                <b>{PRO.name}</b> <span className="pill live-android">{PRO.status}</span>
               </p>
-              <p>The early-access edition (formerly {PRO.formerly}), where new tools are tried before they reach Ayudhas.</p>
-              <a className="btn btn-ghost" href="#contact" onClick={askToJoin}>Ask to join the Ayudhas Pro test →</a>
+              <p>Set an alarm that follows sunrise or sunset in your city. Open Solar Vision from Panchang to see the Sun, Moon and Earth in live 3D with an internet connection.</p>
+              <p>Already using Ayudhas? Export a password-protected backup and import it in Pro to bring your records across.</p>
+              <a className="btn btn-ghost" href={SITE.proPlayUrl} rel="noopener">Get Ayudhas Pro on Google Play ↗</a>
             </div>
           </div>
         </div>

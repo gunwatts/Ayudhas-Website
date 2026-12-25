@@ -39,16 +39,17 @@ test("choosing a destination shows its honest status", async ({ page }) => {
   await expect(card.getByRole("link", { name: /Open Ayudhas Finance/ })).toHaveAttribute("href", "https://finance.ayudhas.com");
 });
 
-test("Ayudhas app tabs switch screens, link to Google Play, and the Pro test invite prefills the form", async ({ page }) => {
+test("Android app tabs and Google Play links for both editions", async ({ page }) => {
   await page.goto("/#pro");
   await page.getByRole("tab", { name: "Panchang" }).click();
   await expect(page.getByRole("tabpanel")).toContainText("Daily tithi and nakshatra");
   await page.getByRole("tab", { name: "Clock" }).click();
   await expect(page.getByRole("tabpanel")).toContainText("Wake-up missions");
-  await expect(page.getByRole("link", { name: /Get it on Google Play/ }))
+  await expect(page.getByRole("link", { name: /Get Ayudhas on Google Play/ }))
     .toHaveAttribute("href", "https://play.google.com/store/apps/details?id=com.gunwatts.lifetracker");
-  await page.getByRole("link", { name: /Ask to join the Ayudhas Pro test/ }).click();
-  await expect(page.getByLabel("Message")).toHaveValue(/join the Ayudhas Pro test/);
+  await expect(page.getByRole("link", { name: /Get Ayudhas Pro on Google Play/ }))
+    .toHaveAttribute("href", "https://play.google.com/store/apps/details?id=com.gunwatts.lifetrackerpro");
+  await expect(page.locator("#pro")).not.toContainText(/closed testing|early.access/i);
 });
 
 test("contact form validates, then sends to the API", async ({ page }) => {

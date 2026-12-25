@@ -1,11 +1,10 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 
 import { CONTACT_TOPICS, SITE } from "@/content/site";
 import { type ContactErrors, type ContactFields, sendContact, validateContact } from "@/lib/contact";
 
-import { type Prefill, PREFILL_EVENT } from "./pro";
 import { SplitHeading } from "./split-heading";
 
 const EMPTY: ContactFields = { name: "", email: "", topic: "", message: "", website: "" };
@@ -29,19 +28,7 @@ export function Contact() {
   const [errors, setErrors] = useState<ContactErrors>({});
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [copied, setCopied] = useState(false);
-  const messageRef = useRef<HTMLTextAreaElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
-
-  useEffect(() => {
-    const onPrefill = (e: Event) => {
-      const d = (e as CustomEvent<Prefill>).detail;
-      setF((v) => ({ ...v, topic: d.topic, message: v.message || d.message }));
-      setStatus({ kind: "idle" });
-      window.setTimeout(() => messageRef.current?.focus({ preventScroll: true }), 600);
-    };
-    window.addEventListener(PREFILL_EVENT, onPrefill);
-    return () => window.removeEventListener(PREFILL_EVENT, onPrefill);
-  }, []);
 
   const set = (k: keyof ContactFields) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setF((v) => ({ ...v, [k]: e.target.value }));
@@ -127,7 +114,7 @@ export function Contact() {
                 </select>
               </Field>
               <Field id={id("message")} label="Message" error={errors.message} hint={`${f.message.trim().length} / 5000`}>
-                <textarea ref={messageRef} id={id("message")} name="message" rows={6} maxLength={5000} value={f.message} onChange={set("message")}
+                <textarea id={id("message")} name="message" rows={6} maxLength={5000} value={f.message} onChange={set("message")}
                   aria-invalid={!!errors.message} aria-describedby={described("message", true)} />
               </Field>
               {/* Spam trap: hidden from people and screen readers; bots tend to fill it in. */}

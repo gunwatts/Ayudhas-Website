@@ -26,6 +26,10 @@ const jsonLd = {
       "@type": "MobileApplication", name: "Ayudhas", operatingSystem: "Android", applicationCategory: "ProductivityApplication",
       installUrl: SITE.playUrl, offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
     },
+    {
+      "@type": "MobileApplication", name: "Ayudhas Pro", operatingSystem: "Android",
+      applicationCategory: "ProductivityApplication", installUrl: SITE.proPlayUrl,
+    },
   ],
 };
 

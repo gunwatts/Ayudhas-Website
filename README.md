@@ -1,7 +1,6 @@
 # Ayudhas website
 
-The brand website at **https://ayudhas.com**: what Ayudhas means, its tools (the Ayudhas app on Google Play, formerly Life Tracker; Ayudhas Pro, its early-access edition in closed
-testing; Ayudhas Finance on the web), privacy policies for both Android apps, and a contact form. The finance app itself lives in the separate repo `Ayudhas-Frontend` at
+The brand website at **https://ayudhas.com**: what Ayudhas means, its tools (the Ayudhas app on Google Play, formerly Life Tracker; Ayudhas Pro, the paid Android edition on Google Play; Ayudhas Finance on the web), privacy policies for both Android apps, and a contact form. The finance app itself lives in the separate repo `Ayudhas-Frontend` at
 https://finance.ayudhas.com.
 
 ## Stack

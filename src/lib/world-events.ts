@@ -1,6 +1,5 @@
 /**
- * Typed window events between the page's components and the WebGL world, so neither imports the other
- * (the same pattern as the contact prefill event).
+ * Typed window events between the page's components and the WebGL world, so neither imports the other.
  */
 
 export type WorldStatus = "loading" | "ready" | "fallback";
