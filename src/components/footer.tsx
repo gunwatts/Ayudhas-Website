@@ -14,16 +14,16 @@ export function Footer() {
         </div>
         <nav aria-label="Products" className="footer-col">
           <span className="label">Products</span>
-          <a href={SITE.playUrl} rel="noopener">Ayudhas · Google Play ↗</a>
-          <a href={SITE.financeUrl}>Ayudhas Finance ↗</a>
-          <a href={SITE.proPlayUrl} rel="noopener">Ayudhas Pro · Google Play ↗</a>
+          <a href={SITE.proPlayUrl} rel="noopener">Ayudhas Pro · Google Play</a>
+          <a href={SITE.financeUrl}>Ayudhas Finance</a>
+          <a href={SITE.playUrl} rel="noopener">Ayudhas · Google Play</a>
           <Link href="/solar-vision/">Solar Vision · live Sun &amp; Moon</Link>
         </nav>
         <nav aria-label="Explore" className="footer-col">
           <span className="label">Explore</span>
-          <a href="#meaning">The name</a>
-          <a href="#universe">Tools</a>
-          <a href="#future">What comes next</a>
+          <a href="#tools">Features</a>
+          <a href="#privacy">Offline privacy</a>
+          <a href="#editions">Compare editions</a>
         </nav>
         <div className="footer-col">
           <span className="label">Contact</span>

@@ -7,9 +7,9 @@
 export const SITE = {
   name: "Ayudhas",
   url: "https://ayudhas.com",
-  tagline: "Tools for a Life in Motion.",
+  tagline: "Pro tools for Android",
   description:
-    "Compare Ayudhas and Ayudhas Pro on Google Play. Plan tasks, track time and expenses, and set alarms. Explore Panchang and use Ayudhas Finance on the web.",
+    "Explore Pro tools for Android. Wake up with sunrise alarms, plan tasks, track time and manage money offline. One purchase, no subscription. Compare the free edition.",
   email: "gunwatts@gmail.com",
   financeUrl: "https://finance.ayudhas.com",
   playUrl: "https://play.google.com/store/apps/details?id=com.gunwatts.lifetracker",
